@@ -1,0 +1,42 @@
+<div class="authwrap">
+  <div class="panel">
+    <div class="eyebrow">Espace client</div>
+    <h3>{{ mode() === 'connexion' ? 'Bon retour parmi nous' : 'Créer votre compte' }}</h3>
+    <p class="sub">
+      {{ mode() === 'connexion'
+      ? 'Connectez-vous pour réserver et retrouver vos rendez-vous.'
+      : 'Un compte gratuit pour réserver vos soins en quelques clics.' }}
+    </p>
+
+    <div class="tabs">
+      <button type="button" class="cat" [class.selected]="mode() === 'connexion'" (click)="changerMode('connexion')">Connexion</button>
+      <button type="button" class="cat" [class.selected]="mode() === 'inscription'" (click)="changerMode('inscription')">Créer un compte</button>
+    </div>
+
+    <form (ngSubmit)="valider()">
+      @if (mode() === 'inscription') {
+        <label class="fieldlabel" for="name">Nom complet</label>
+        <input id="name" name="name" class="input" type="text" autocomplete="name" [(ngModel)]="name" />
+
+        <label class="fieldlabel" for="telephone">Téléphone (facultatif)</label>
+        <input id="telephone" name="telephone" class="input" type="tel" autocomplete="tel" [(ngModel)]="telephone" />
+      }
+
+      <label class="fieldlabel" for="email">E-mail</label>
+      <input id="email" name="email" class="input" type="email" autocomplete="email" [(ngModel)]="email" />
+
+      <label class="fieldlabel" for="password">Mot de passe</label>
+      <input id="password" name="password" class="input" type="password"
+             [autocomplete]="mode() === 'connexion' ? 'current-password' : 'new-password'"
+             [(ngModel)]="password" />
+
+      @if (erreur()) {
+        <div class="err">{{ erreur() }}</div>
+      }
+
+      <button class="primary" type="submit" [disabled]="envoi()">
+        {{ envoi() ? 'Un instant…' : (mode() === 'connexion' ? 'Se connecter' : 'Créer mon compte') }}
+      </button>
+    </form>
+  </div>
+</div>

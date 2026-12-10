@@ -1,0 +1,62 @@
+<section class="hero">
+  <div class="heroText">
+    <div class="eyebrow">Beauté & Spa · Dakar</div>
+    <h1>Prenez soin de vous, <em>simplement.</em></h1>
+    <p>Choisissez votre soin, votre praticienne et votre créneau. Votre rendez-vous est confirmé en quelques clics.</p>
+    <button class="pill" (click)="reserver()">Réserver un soin</button>
+  </div>
+  <div class="heroArt"></div>
+</section>
+
+<div class="sectionhead">
+  <div>
+    <div class="eyebrow">Nos soins</div>
+    <h2>Une carte pensée pour votre bien-être</h2>
+  </div>
+</div>
+
+<div class="categories">
+  @for (c of categories; track c) {
+    <button class="cat" [class.selected]="categorie() === c" (click)="categorie.set(c)">{{ c }}</button>
+  }
+</div>
+
+@if (chargement()) {
+  <div class="empty">Chargement des soins…</div>
+} @else if (erreur()) {
+  <div class="err">{{ erreur() }}</div>
+} @else {
+  <div class="services">
+    @for (s of affiches(); track s.id) {
+      <article class="service">
+        <div class="serviceart">
+          @if (s.image) {
+            <img [src]="'/images/services/' + s.image" [alt]="s.nom" />
+          }
+        </div>
+        <div class="servicebody">
+          <div class="eyebrow">{{ s.categorie }}</div>
+          <h3>{{ s.nom }}</h3>
+          <p class="servicedesc">{{ s.description }}</p>
+          <div class="servicefoot">
+            <div>
+              <div class="price">{{ prix(s) }}</div>
+              <div class="duration">{{ s.duree_minutes }} min</div>
+            </div>
+            <button class="addbtn" (click)="reserver(s)">Réserver</button>
+          </div>
+        </div>
+      </article>
+    } @empty {
+      <div class="empty">Aucun soin dans cette catégorie.</div>
+    }
+  </div>
+}
+
+<div class="promo">
+  <div>
+    <strong>Un moment rien que pour vous</strong>
+    <p>Réservez en ligne, annulez à tout moment depuis « Mes rendez-vous ».</p>
+  </div>
+  <button class="pill" (click)="reserver()">Réserver</button>
+</div>

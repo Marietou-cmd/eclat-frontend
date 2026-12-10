@@ -1,1 +1,122 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --cream:#f8f4ec; --paper:#fffdf9; --ink:#342b25;
+  --muted:#8b8074; --gold:#b18a4a; --line:#e9dfd0;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--cream); color:var(--ink); font-family:Arial,sans-serif; }
+button,input,select { font:inherit; }
+button { cursor:pointer; }
+
+/* En-tête */
+.top { background:var(--paper); border-bottom:1px solid var(--line); padding:16px 5%; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.brand { display:flex; align-items:center; gap:11px; text-decoration:none; color:inherit; }
+.monogram { width:43px; height:43px; border:1px solid var(--gold); border-radius:50%; display:grid; place-items:center; color:var(--gold); font:italic 22px Georgia; }
+.brandname { font:22px Georgia; }
+.brandtag { font-size:9px; letter-spacing:2px; color:var(--gold); margin-top:5px; text-transform:uppercase; }
+.topright { display:flex; align-items:center; gap:12px; }
+.hello { font-size:12px; color:var(--muted); }
+.pill { background:var(--ink); color:white; border:0; border-radius:4px; padding:12px 17px; font-size:12px; }
+.pill:disabled,.primary:disabled { opacity:.6; cursor:wait; }
+
+/* Menu */
+.nav { display:flex; gap:25px; justify-content:center; background:var(--paper); padding:13px; border-bottom:1px solid var(--line); }
+.nav button,.nav a,.textbtn { border:0; background:transparent; color:var(--muted); font-size:12px; }
+.nav a { text-decoration:none; cursor:pointer; padding-bottom:3px; }
+.nav button.active,.nav a.active { color:var(--gold); border-bottom:1px solid var(--gold); }
+
+main { max-width:1080px; margin:auto; padding:28px 20px 42px; }
+.eyebrow { font-size:10px; text-transform:uppercase; letter-spacing:2px; color:var(--gold); font-weight:bold; }
+h1,h2,h3,p { margin-top:0; }
+h1 { font:normal clamp(30px,5vw,48px)/1.12 Georgia; margin:12px 0; }
+h1 em { color:var(--gold); }
+
+/* Bandeau d'accueil (photo seule) */
+.hero { display:grid; grid-template-columns:1.08fr .92fr; background:#e9dfd0; border-radius:5px; overflow:hidden; margin-bottom:30px; }
+.heroText { padding:clamp(24px,4vw,48px); align-self:center; }
+.heroText p { font-size:13px; line-height:1.8; color:#6f6255; max-width:350px; }
+.heroArt { min-height:280px; background-color:#c8ad87; background-image:url("/images/hero.jpg"); background-size:cover; background-position:center; }
+
+.sectionhead { display:flex; justify-content:space-between; align-items:end; gap:10px; margin:25px 0 15px; }
+.sectionhead h2 { font:normal 26px Georgia; margin:6px 0; }
+.sub { font-size:12px; color:var(--muted); line-height:1.65; }
+
+/* Filtres et cartes de soins */
+.categories { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:17px; }
+.cat { background:transparent; border:1px solid #ddd1bf; color:#746658; border-radius:30px; padding:9px 15px; font-size:11px; }
+.cat.selected { background:var(--ink); color:white; }
+.services { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+.service { background:var(--paper); border:1px solid var(--line); border-radius:5px; overflow:hidden; display:flex; flex-direction:column; }
+.serviceart { height:155px; position:relative; overflow:hidden; background:#e9dfd0; }
+.serviceart img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .45s ease; }
+.service:hover .serviceart img { transform:scale(1.045); }
+.serviceart:after { content:""; position:absolute; inset:auto 0 0; height:35%; background:linear-gradient(transparent,rgba(45,31,20,.18)); pointer-events:none; }
+.servicebody { padding:14px; display:flex; flex-direction:column; flex:1; }
+.service h3 { font:normal 17px Georgia; margin:8px 0; }
+.servicedesc { font-size:11px; line-height:1.6; color:var(--muted); min-height:34px; }
+.servicefoot { display:flex; align-items:center; justify-content:space-between; gap:5px; margin-top:auto; padding-top:14px; }
+.price { font-weight:bold; font-size:13px; }
+.duration { font-size:10px; color:var(--muted); margin-top:4px; }
+.addbtn { border:1px solid var(--gold); background:transparent; color:#8d6c39; border-radius:3px; padding:8px 10px; font-size:11px; }
+
+.promo { display:flex; align-items:center; justify-content:space-between; gap:14px; background:#ece8dc; padding:20px 22px; margin-top:26px; }
+.promo strong { font:18px Georgia; }
+.promo p { font-size:11px; color:var(--muted); margin:5px 0 0; }
+.foot { border-top:1px solid var(--line); padding:19px 22px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; color:var(--muted); font-size:10px; }
+
+/* Réservation */
+.bookgrid { display:grid; grid-template-columns:1.3fr .7fr; gap:20px; align-items:start; }
+.panel { background:var(--paper); border:1px solid var(--line); padding:22px; border-radius:5px; margin-bottom:15px; }
+.panel h3 { font:normal 21px Georgia; margin-bottom:7px; }
+.steps { display:flex; gap:7px; margin:12px 0 24px; }
+.step { flex:1; height:3px; background:#e5d9c7; }
+.step.on { background:var(--gold); }
+.fieldlabel { font-size:11px; font-weight:bold; display:block; margin:17px 0 9px; }
+.choicegrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.choice { border:1px solid var(--line); background:transparent; color:var(--ink); padding:12px; text-align:left; border-radius:4px; font-size:12px; }
+.choice small { display:block; color:var(--muted); margin-top:5px; font-size:10px; }
+.choice.on { border-color:var(--gold); background:#f6f0e5; }
+.days { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
+.day,.time { border:1px solid var(--line); background:transparent; border-radius:4px; padding:10px 3px; font-size:11px; }
+.day b { display:block; font-size:17px; font-weight:normal; margin-top:4px; }
+.day.on,.time.on { background:#f5ecdc; border-color:var(--gold); }
+.times { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+.time:disabled { opacity:.35; cursor:not-allowed; text-decoration:line-through; }
+.input { width:100%; padding:12px; border:1px solid var(--line); background:#fffdf9; border-radius:3px; color:var(--ink); font-size:13px; }
+.input[readonly] { background:#f3eee4; color:var(--muted); }
+.primary { width:100%; padding:14px; background:var(--ink); border:0; color:white; border-radius:3px; font-size:12px; margin-top:18px; }
+.summaryline { display:flex; justify-content:space-between; gap:12px; font-size:12px; padding:10px 0; border-bottom:1px solid var(--line); }
+.summaryline span:last-child { text-align:right; font-weight:bold; }
+.notice { background:#f0eee5; padding:12px; font-size:11px; line-height:1.7; color:#716657; margin-top:13px; }
+.empty { padding:25px 8px; text-align:center; color:var(--muted); font-size:12px; line-height:1.8; }
+.err { color:#a3402f; font-size:12px; margin:12px 0; min-height:16px; }
+
+/* Succès, connexion, rendez-vous */
+.success { text-align:center; padding:42px 20px; max-width:580px; margin:auto; }
+.successmark { width:65px; height:65px; border-radius:50%; display:grid; place-items:center; background:#e7eadc; color:#697654; font-size:29px; margin:0 auto 20px; }
+.success h2 { font:normal 32px Georgia; }
+.ticket { background:var(--paper); border:1px solid var(--line); padding:20px; text-align:left; margin:25px auto; max-width:360px; }
+.tabs { display:flex; gap:8px; margin:14px 0 4px; }
+.authwrap { max-width:460px; margin:auto; }
+.cancelbtn { border:1px solid #d9b8ae; background:transparent; color:#a3402f; border-radius:3px; padding:8px 12px; font-size:11px; margin-top:12px; }
+
+/* Téléphone */
+@media (max-width:620px) {
+  .top { padding:13px; }
+  .brandname { font-size:18px; }
+  .brandtag { font-size:8px; letter-spacing:1px; }
+  .nav { gap:13px; font-size:11px; }
+  .nav a { font-size:11px; padding:5px; }
+  .hello { display:none; }
+  .topright { gap:8px; }
+  .hero { grid-template-columns:1fr; }
+  .heroText { padding:26px 22px; }
+  .heroArt { min-height:165px; }
+  .services { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .serviceart { height:112px; }
+  .servicebody { padding:11px; }
+  .service h3 { font-size:15px; }
+  .servicefoot { align-items:flex-start; flex-direction:column; }
+  .bookgrid { grid-template-columns:1fr; }
+  main { padding:20px 13px; }
+  .panel { padding:17px; }
+}

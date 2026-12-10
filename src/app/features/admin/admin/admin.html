@@ -1,0 +1,17 @@
+<div class="sectionhead">
+  <div>
+    <div class="eyebrow">Administration</div>
+    <h2>Espace du salon</h2>
+  </div>
+</div>
+
+<div class="tabs">
+  <button type="button" class="cat" [class.selected]="onglet() === 'rdv'" (click)="onglet.set('rdv')">Rendez-vous</button>
+  <button type="button" class="cat" [class.selected]="onglet() === 'soins'" (click)="onglet.set('soins')">Soins</button>
+</div>
+
+@if (onglet() === 'rdv') {
+  <app-admin-reservations />
+} @else {
+  <app-admin-services />
+}

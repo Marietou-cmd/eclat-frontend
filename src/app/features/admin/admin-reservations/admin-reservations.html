@@ -1,0 +1,57 @@
+<div class="barre">
+  <div class="filtre">
+    <label class="fieldlabel" for="filtre-date">Filtrer par date</label>
+    <input id="filtre-date" class="input" type="date" [ngModel]="dateFiltre()" (ngModelChange)="changerDate($event)" />
+  </div>
+  @if (dateFiltre()) {
+    <button type="button" class="textbtn" (click)="toutAfficher()">Tout afficher</button>
+  }
+  <span class="sub total">{{ liste().length }} rendez-vous</span>
+</div>
+
+@if (erreur()) {
+  <div class="err">{{ erreur() }}</div>
+}
+
+@if (chargement()) {
+  <div class="empty">Chargement…</div>
+} @else if (groupes().length === 0 && !erreur()) {
+  <div class="panel empty">Aucun rendez-vous{{ dateFiltre() ? ' ce jour-là' : '' }}.</div>
+} @else {
+  @for (g of groupes(); track g.date) {
+    <div class="eyebrow groupe">{{ g.libelle }}</div>
+    @for (r of g.items; track r.id) {
+      <div class="panel ligne" [class.annule]="r.statut === 'annulee'">
+        <div class="heure">{{ heure(r) }}</div>
+        <div class="infos">
+          <strong>{{ soins(r) }}</strong>
+          <div class="sub">
+            {{ r.client?.name ?? 'Cliente' }}@if (r.client?.telephone) { · {{ r.client?.telephone }} }
+            · avec {{ praticiennes(r) }}
+          </div>
+          @for (d of r.details ?? []; track d.id) {
+            <div class="sub">
+              {{ d.heure_debut.substring(0, 5) }} – {{ d.heure_fin.substring(0, 5) }} : {{ d.service?.nom }} ({{ d.praticien?.nom ?? '—' }})
+            </div>
+          }
+          @if (r.note) {
+            <div class="note">Note : {{ r.note }}</div>
+          }
+        </div>
+        <div class="actions">
+          <span class="badge" [class.ok]="statut(r) === 'Confirmé'" [class.annule]="r.statut === 'annulee'">{{ statut(r) }}</span>
+          @if (peutAnnuler(r)) {
+            @if (aAnnuler() === r.id) {
+              <button type="button" class="cancelbtn" [disabled]="enCours() === r.id" (click)="annuler(r.id)">
+                {{ enCours() === r.id ? '…' : 'Confirmer' }}
+              </button>
+              <button type="button" class="textbtn" (click)="aAnnuler.set(null)">Non</button>
+            } @else {
+              <button type="button" class="cancelbtn" (click)="aAnnuler.set(r.id)">Annuler</button>
+            }
+          }
+        </div>
+      </div>
+    }
+  }
+}

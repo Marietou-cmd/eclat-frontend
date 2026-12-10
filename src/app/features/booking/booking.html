@@ -1,0 +1,156 @@
+@if (confirmation(); as c) {
+  <div class="success">
+    <div class="successmark">✓</div>
+    <h2>Rendez-vous confirmé</h2>
+    <p class="sub">Merci ! Un e-mail de confirmation vous a été envoyé. À très bientôt au Salon Éclat.</p>
+
+    <div class="ticket">
+      <div class="summaryline"><span>Date</span><span>{{ c.date }}</span></div>
+      @for (l of c.lignes; track $index) {
+        <div class="summaryline">
+          <span>{{ l.debut }} – {{ l.fin }}</span>
+          <span>{{ l.service }} · {{ l.praticien }} · {{ l.prix }}</span>
+        </div>
+      }
+      <div class="summaryline"><span>Total</span><span>{{ c.total }}</span></div>
+    </div>
+
+    <button class="pill" routerLink="/mes-rendez-vous">Voir mes rendez-vous</button>
+    <button class="textbtn" (click)="recommencer()">Prendre un autre rendez-vous</button>
+  </div>
+} @else if (chargement()) {
+  <div class="empty">Chargement…</div>
+} @else {
+  <div class="sectionhead">
+    <div>
+      <div class="eyebrow">Réservation</div>
+      <h2>Votre rendez-vous</h2>
+    </div>
+  </div>
+
+  <div class="bookgrid">
+    <div class="panel">
+      <div class="steps">
+        <div class="step" [class.on]="etape() >= 1"></div>
+        <div class="step" [class.on]="etape() >= 2"></div>
+        <div class="step" [class.on]="etape() >= 3"></div>
+      </div>
+
+      @switch (etape()) {
+        @case (1) {
+          <h3>Choisissez vos soins</h3>
+          <p class="sub">Vous pouvez en ajouter plusieurs : ils s'enchaîneront dans le même rendez-vous.</p>
+          <div class="choicegrid">
+            @for (s of services(); track s.id) {
+              <button type="button" class="choice" [class.on]="estChoisi(s.id)" (click)="basculerService(s.id)">
+                {{ s.nom }}
+                <small>{{ s.duree_minutes }} min · {{ prix(s) }}</small>
+              </button>
+            }
+          </div>
+
+          @if (soins().length > 0) {
+            <span class="fieldlabel">Votre praticienne pour chaque soin</span>
+            @for (s of soins(); track s.id) {
+              <div style="margin-bottom: 0.75rem">
+                <small>{{ s.nom }}</small>
+                <select class="input" [ngModel]="praticienDe(s.id)" (ngModelChange)="choisirPraticien(s.id, $event)">
+                  <option [ngValue]="0">Aucune préférence (la première disponible)</option>
+                  @for (p of praticiens(); track p.id) {
+                    <option [ngValue]="p.id">{{ p.nom }}{{ p.specialite ? ' · ' + p.specialite : '' }}</option>
+                  }
+                </select>
+              </div>
+            }
+          }
+        }
+
+        @case (2) {
+          <h3>Choisissez la date et l'heure</h3>
+
+          <span class="fieldlabel">Date</span>
+          <div class="days">
+            @for (j of jours; track j.date) {
+              <button type="button" class="day" [class.on]="dateChoisie() === j.date" (click)="choisirDate(j.date)">
+                {{ j.jour }}
+                <b>{{ j.numero }}</b>
+                {{ j.mois }}
+              </button>
+            }
+          </div>
+
+          <span class="fieldlabel">Heure</span>
+          @if (!dateChoisie()) {
+            <div class="empty">Choisissez d'abord une date.</div>
+          } @else if (chargementHoraires()) {
+            <div class="empty">Recherche des créneaux…</div>
+          } @else if (horaires().length === 0) {
+            <div class="empty">Aucun créneau ce jour-là. Essayez une autre date.</div>
+          } @else {
+            <div class="times">
+              @for (h of horaires(); track h.heure) {
+                <button type="button" class="time" [class.on]="heureChoisie() === h.heure"
+                        [disabled]="!h.disponible" (click)="heureChoisie.set(h.heure)">
+                  {{ h.heure }}
+                </button>
+              }
+            </div>
+          }
+        }
+
+        @case (3) {
+          <h3>Confirmez votre rendez-vous</h3>
+          <label class="fieldlabel" for="note">Une précision pour nous ? (facultatif)</label>
+          <textarea id="note" class="input" rows="3" maxlength="500"
+                    placeholder="Allergie, préférence, remarque…" [(ngModel)]="note"></textarea>
+          <div class="notice">
+            Vous recevrez une confirmation par e-mail. Vous pouvez annuler à tout moment depuis « Mes rendez-vous ».
+          </div>
+        }
+      }
+
+      @if (erreur()) {
+        <div class="err">{{ erreur() }}</div>
+      }
+
+      @if (etape() < 3) {
+        <button type="button" class="primary" [disabled]="!peutContinuer()" (click)="suivant()">Continuer</button>
+      } @else {
+        <button type="button" class="primary" [disabled]="envoi()" (click)="confirmer()">
+          {{ envoi() ? 'Un instant…' : 'Confirmer la réservation' }}
+        </button>
+      }
+      @if (etape() > 1) {
+        <button type="button" class="textbtn" (click)="retour()">← Retour</button>
+      }
+    </div>
+
+    <aside class="panel">
+      <h3>Votre réservation</h3>
+      @if (soins().length === 0) {
+        <div class="summaryline"><span>Soins</span><span>—</span></div>
+      }
+      @for (l of planning(); track $index) {
+        <div class="summaryline">
+          <span>{{ l.debut }} – {{ l.fin }}</span>
+          <span>{{ l.soin.nom }} · {{ nomPraticien(l.soin.id) }}</span>
+        </div>
+      }
+      @if (!planning().length) {
+        @for (s of soins(); track s.id) {
+          <div class="summaryline">
+            <span>{{ s.duree_minutes }} min</span>
+            <span>{{ s.nom }} · {{ nomPraticien(s.id) }}</span>
+          </div>
+        }
+      }
+      <div class="summaryline">
+        <span>Date</span>
+        <span>{{ dateChoisie() ? libelleDate(dateChoisie()!) : '—' }}</span>
+      </div>
+      <div class="summaryline"><span>Heure</span><span>{{ heureChoisie() ?? '—' }}</span></div>
+      <div class="summaryline"><span>Durée</span><span>{{ soins().length ? dureeTotale() + ' min' : '—' }}</span></div>
+      <div class="summaryline"><span>Total</span><span>{{ soins().length ? fcfa(prixTotal()) : '—' }}</span></div>
+    </aside>
+  </div>
+}

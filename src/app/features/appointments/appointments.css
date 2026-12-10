@@ -1,0 +1,10 @@
+.groupe { margin: 22px 0 10px; }
+.rdvhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+.rdvhead h3 { margin: 0; }
+.badge { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; padding: 5px 10px; border-radius: 20px; background: #ece8dc; color: #716657; }
+.badge.ok { background: #e7eadc; color: #55633f; }
+.badge.annule { background: #f3dcd6; color: #a3402f; }
+.ancien { opacity: .75; }
+.confirmer { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; }
+.confirmer .cancelbtn { margin-top: 0; }
+.empty a { color: var(--gold); }

@@ -1,0 +1,81 @@
+<div class="barre">
+  <p class="sub">{{ liste().length }} soins au catalogue</p>
+  <button type="button" class="pill" (click)="ouvrirAjout()">+ Ajouter un soin</button>
+</div>
+
+@if (formOuvert()) {
+  <div class="panel">
+    <h3>{{ editId() === null ? 'Nouveau soin' : 'Modifier le soin' }}</h3>
+
+    <label class="fieldlabel" for="s-nom">Nom</label>
+    <input id="s-nom" class="input" type="text" [(ngModel)]="nom" />
+
+    <label class="fieldlabel" for="s-cat">Catégorie</label>
+    <select id="s-cat" class="input" [(ngModel)]="categorie">
+      @for (c of categories; track c) {
+        <option [value]="c">{{ c }}</option>
+      }
+    </select>
+
+    <label class="fieldlabel" for="s-desc">Description</label>
+    <textarea id="s-desc" class="input" rows="2" [(ngModel)]="description"></textarea>
+
+    <div class="deux">
+      <div>
+        <label class="fieldlabel" for="s-duree">Durée (minutes)</label>
+        <input id="s-duree" class="input" type="number" min="5" step="5" [(ngModel)]="duree" />
+      </div>
+      <div>
+        <label class="fieldlabel" for="s-prix">Prix (FCFA)</label>
+        <input id="s-prix" class="input" type="number" min="0" step="500" [(ngModel)]="prix" />
+      </div>
+    </div>
+
+    <label class="fieldlabel" for="s-photo">Photo</label>
+    <select id="s-photo" class="input" [(ngModel)]="image">
+      <option value="">Aucune photo</option>
+      @for (p of photos; track p.fichier) {
+        <option [value]="p.fichier">{{ p.nom }}</option>
+      }
+    </select>
+
+    @if (erreur()) {
+      <div class="err">{{ erreur() }}</div>
+    }
+
+    <button type="button" class="primary" [disabled]="envoi()" (click)="enregistrer()">
+      {{ envoi() ? 'Enregistrement…' : 'Enregistrer' }}
+    </button>
+    <button type="button" class="textbtn" (click)="fermer()">Annuler</button>
+  </div>
+} @else if (erreur()) {
+  <div class="err">{{ erreur() }}</div>
+}
+
+@if (chargement()) {
+  <div class="empty">Chargement…</div>
+} @else {
+  @for (s of liste(); track s.id) {
+    <div class="panel ligne">
+      <div class="mini">
+        @if (s.image) {
+          <img [src]="'/images/services/' + s.image" [alt]="s.nom" />
+        }
+      </div>
+      <div class="infos">
+        <strong>{{ s.nom }}</strong>
+        <div class="sub">{{ s.categorie }} · {{ s.duree_minutes }} min · {{ prixAffiche(s) }}</div>
+      </div>
+      <div class="actions">
+        @if (aSupprimer() === s.id) {
+          <span class="sub">Supprimer ?</span>
+          <button type="button" class="cancelbtn" (click)="supprimer(s.id)">Oui</button>
+          <button type="button" class="textbtn" (click)="aSupprimer.set(null)">Non</button>
+        } @else {
+          <button type="button" class="addbtn" (click)="ouvrirEdition(s)">Modifier</button>
+          <button type="button" class="cancelbtn" (click)="aSupprimer.set(s.id)">Supprimer</button>
+        }
+      </div>
+    </div>
+  }
+}

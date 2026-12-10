@@ -1,0 +1,75 @@
+<div class="sectionhead">
+  <div>
+    <div class="eyebrow">Mon espace</div>
+    <h2>Mes rendez-vous</h2>
+  </div>
+  <button class="pill" routerLink="/reserver">Nouveau rendez-vous</button>
+</div>
+
+@if (chargement()) {
+  <div class="empty">Chargement…</div>
+} @else {
+  @if (erreur()) {
+    <div class="err">{{ erreur() }}</div>
+  }
+
+  @if (rendezVous().length === 0 && !erreur()) {
+    <div class="panel empty">
+      Vous n'avez pas encore de rendez-vous.<br />
+      <a routerLink="/reserver">Réserver un soin</a>
+    </div>
+  }
+
+  @if (aVenir().length > 0) {
+    <div class="eyebrow groupe">À venir</div>
+    @for (r of aVenir(); track r.id) {
+      <div class="panel rdv">
+        <div class="rdvhead">
+          <h3>{{ soins(r) }}</h3>
+          <span class="badge ok">{{ statut(r) }}</span>
+        </div>
+        <div class="summaryline"><span>Date</span><span>{{ libelleDate(r) }}</span></div>
+        @for (d of r.details ?? []; track d.id) {
+          <div class="summaryline">
+            <span>{{ d.heure_debut.substring(0, 5) }} – {{ d.heure_fin.substring(0, 5) }}</span>
+            <span>{{ d.service?.nom }} · {{ d.praticien?.nom ?? '—' }}</span>
+          </div>
+        }
+        @if (prix(r)) {
+          <div class="summaryline"><span>Total</span><span>{{ prix(r) }}</span></div>
+        }
+        @if (r.note) {
+          <div class="notice">Votre note : {{ r.note }}</div>
+        }
+
+        @if (peutAnnuler(r)) {
+          @if (aConfirmer() === r.id) {
+            <div class="confirmer">
+              <span>Annuler ce rendez-vous ?</span>
+              <button class="cancelbtn" [disabled]="enCours() === r.id" (click)="annuler(r.id)">
+                {{ enCours() === r.id ? 'Annulation…' : 'Oui, annuler' }}
+              </button>
+              <button class="textbtn" (click)="aConfirmer.set(null)">Non, garder</button>
+            </div>
+          } @else {
+            <button class="cancelbtn" (click)="aConfirmer.set(r.id)">Annuler ce rendez-vous</button>
+          }
+        }
+      </div>
+    }
+  }
+
+  @if (passes().length > 0) {
+    <div class="eyebrow groupe">Passés et annulés</div>
+    @for (r of passes(); track r.id) {
+      <div class="panel rdv ancien">
+        <div class="rdvhead">
+          <h3>{{ soins(r) }}</h3>
+          <span class="badge" [class.annule]="r.statut === 'annulee'">{{ statut(r) }}</span>
+        </div>
+        <div class="summaryline"><span>Date</span><span>{{ libelleDate(r) }} · {{ heure(r) }}</span></div>
+        <div class="summaryline"><span>Praticienne</span><span>{{ praticiennes(r) }}</span></div>
+      </div>
+    }
+  }
+}
